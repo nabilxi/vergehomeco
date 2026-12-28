@@ -482,6 +482,47 @@ a.giant:hover{color:#FF8A5C}
 @media (max-width:560px){.pin span{display:none}.pin{padding:10px;margin:-23px 0 0 -23px}.pin i{width:26px;height:26px}.pin i:before{inset:6px}}
 @media (max-width:380px){:root{--pad:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+
+/* siding color picker and basement build (generated illustrations, not Verge jobs) */
+.paint{background:var(--paper)}
+.paint .top,.bb .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-bottom:28px}
+.paint h2,.bb h2{margin:0}.bb h2{font-size:clamp(26px,3vw,40px)}
+.paint .top p,.bb .top p{margin:0;max-width:400px;font-size:17px;color:var(--soft)}
+.paint-fr{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--tint)}
+.paint-fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.paint-fr img.under{opacity:1;transition:none;z-index:1}
+.paint-fr img.on{opacity:1;z-index:2}
+.ill{position:absolute;right:12px;bottom:12px;z-index:3;background:rgba(18,18,18,.82);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:3px}
+.paint-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 8px;border:2px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:700}
+.sw i{width:32px;height:32px;border-radius:3px;border:1px solid rgba(0,0,0,.18)}
+.sw[aria-checked=true]{border-color:var(--ink)}
+.paint-row .btn{margin-left:auto}
+.paint .fine{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.bb{background:var(--concrete);height:330vh;position:relative}
+.bb-in{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:76px;padding-bottom:20px}
+.bb .top{margin-bottom:18px}
+.bb-fr{position:relative;width:100%;max-width:calc((100svh - 330px)*16/9);margin:0 auto;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#222}
+.bb-fr img,.bb-fr canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bb-st{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:calc((100svh - 330px)*16/9);margin:14px auto 0;padding:0}
+.bb-st li{border-top:4px solid var(--line);padding-top:8px;font-size:15px;font-weight:700;color:var(--mute);transition:border-color .25s,color .25s}
+.bb-st li.on{border-color:var(--ember);color:var(--ink)}
+.bb-go{display:flex;justify-content:center;margin-top:12px}
+.bb.still{height:auto}.bb.still .bb-in{position:static;height:auto;padding-top:84px;padding-bottom:84px}.bb.still .bb-st{display:none}
+@media (min-width:761px){.paint-fr{aspect-ratio:auto;height:min(calc(100svh - 340px),54vw);min-height:340px}.paint-fr img{object-position:50% 62%}}
+@media (max-width:760px){
+  .paint .top,.bb .top{margin-bottom:18px}
+  .paint-fr{margin:0 calc(var(--pad)*-1);border-radius:0;aspect-ratio:4/3}
+  .paint-fr img{object-position:46% 50%}
+  .paint-row .btn{margin:6px 0 0;width:100%}
+  .sw{padding-right:12px;font-size:14px}.sw i{width:28px;height:28px}
+  .bb{height:280vh}
+  .bb-fr,.bb-st{max-width:none}.bb-fr{width:auto;margin:0 calc(var(--pad)*-1);border-radius:0;aspect-ratio:4/3}
+  .bb-st li{font-size:13px}
+  .bb-in{padding-top:70px;padding-bottom:64px}
+}
+@media (max-width:760px) and (max-height:720px){.bb .top p{display:none}.bb-go{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.paint-fr img{transition:none}}
 </style>
 </head>
 <body>
@@ -609,6 +650,24 @@ a.giant:hover{color:#FF8A5C}
       </div>
     </div>
   </div>
+</section>
+
+<section id="colors" class="sec paint" aria-labelledby="colors-h">
+  <div class="wrap">
+    <div class="top"><h2 id="colors-h">See it before you side it.</h2><p>Tap a color. Your pick goes into the estimate request with you.</p></div>
+    <div class="paint-fr" id="paint-fr"><img class="on under" src="img/ai-house-white.jpg" alt="Two story house with white siding" loading="lazy" data-c="white"><span class="ill">Illustration, not a Verge job</span></div>
+    <div class="paint-row"><div class="paint-row" id="sw" role="radiogroup" aria-label="Siding color" style="margin:0"></div><button type="button" class="btn" id="paint-go">Price white siding</button></div>
+    <p class="fine">Screen colors are approximate. Look at a real sample before you choose.</p>
+  </div>
+</section>
+
+<section id="finish" class="bb" aria-labelledby="finish-h">
+  <div class="bb-in"><div class="wrap" style="width:100%">
+    <div class="top"><h2 id="finish-h">Bare concrete to family room.</h2><p>Keep scrolling to finish the basement.</p></div>
+    <div class="bb-fr"><img src="img/ai-basement-bare.jpg" alt="Unfinished basement with concrete walls and exposed joists" loading="lazy"><canvas id="bb-c" width="1280" height="720" role="img" aria-label="The same basement being framed, drywalled and finished as you scroll"></canvas><span class="ill">Illustration, not a Verge job</span></div>
+    <ol class="bb-st" id="bb-st"></ol>
+    <div class="bb-go"><button type="button" class="btn" id="bb-go">Price my basement</button></div>
+  </div></div>
 </section>
 
 <section id="reviews" class="sec" style="background:var(--concrete)">
@@ -1610,6 +1669,51 @@ if(!reduce){
   window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
 }
 
+
+/* siding color picker */
+(function(){
+  var C=[['white','White','#EDEDEA'],['green','Forest green','#3F5347'],['navy','Navy','#2B3C58'],['gray','Slate gray','#74787D'],['tan','Sandstone','#D2B07F']];
+  var fr=$('paint-fr'),box=$('sw'),go=$('paint-go'),cur=0,img={white:fr.querySelector('img')},bs=[];
+  function load(k,n){if(!img[k]){var i=new Image();i.alt='Two story house with '+n.toLowerCase()+' siding';i.src='img/ai-house-'+k+'.jpg';fr.insertBefore(i,fr.lastElementChild);img[k]=i}return img[k]}
+  function set(i,f){
+    var c=C[i],el=load(c[0],c[1]),old=img[C[cur][0]];cur=i;
+    bs.forEach(function(b,j){b.setAttribute('aria-checked',j===i?'true':'false');b.tabIndex=j===i?0:-1});if(f){bs[i].focus()}
+    go.textContent='Price '+c[1].toLowerCase()+' siding';
+    var show=function(){if(C[cur][0]!==c[0]){return}Object.keys(img).forEach(function(k){img[k].classList.remove('on','under');img[k].setAttribute('aria-hidden',k===c[0]?'false':'true')});if(old!==el){old.classList.add('under')}void el.offsetWidth;el.classList.add('on')};
+    if(el.complete&&el.naturalWidth){show()}else{el.onload=show}
+  }
+  C.forEach(function(c,i){
+    var b=document.createElement('button');b.type='button';b.className='sw';b.setAttribute('role','radio');
+    var s=document.createElement('i');s.style.background=c[2];b.appendChild(s);b.appendChild(document.createTextNode(c[1]));
+    b.addEventListener('click',function(){set(i)});
+    b.addEventListener('keydown',function(e){var d=/Right|Down/.test(e.key)?1:/Left|Up/.test(e.key)?-1:0;if(d){e.preventDefault();set((i+d+C.length)%C.length,true)}});
+    box.appendChild(b);bs.push(b);
+  });
+  set(0);
+  go.addEventListener('click',function(){var t=$('f-msg').value.trim(),n='Interested in '+C[cur][1].toLowerCase()+' siding.';toEstimate('Siding and exteriors',!t||/^Interested in [a-z ]+ siding\.$/.test(t)?n:'')});
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();C.forEach(function(c){load(c[0],c[1])})}},{rootMargin:'200px'});o.observe(fr)}
+})();
+/* basement build, frame by frame with the scroll */
+(function(){
+  var S=$('finish'),cv=$('bb-c'),N=61,fs=[],ctx=cv.getContext('2d'),last=-1,ask=false;
+  var ST=[[.03,'Framing'],[.29,'Drywall'],[.5,'Floors'],[.8,'Finished']];
+  $('bb-go').addEventListener('click',function(){toEstimate('Basement')});
+  if(reduce){S.classList.add('still');S.querySelector('.top p').textContent='The same room, finished.';var im=S.querySelector('.bb-fr img');im.src='img/ai-basement-done.jpg';im.alt='Finished basement with a sectional and oak look floor';cv.remove();return}
+  var li=ST.map(function(x){var l=document.createElement('li');l.textContent=x[1];$('bb-st').appendChild(l);return l});
+  function draw(){
+    ask=false;var r=S.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+    p=Math.min(1,Math.max(0,(p-.04)/.84));
+    li.forEach(function(l,i){l.classList.toggle('on',p>=ST[i][0])});
+    var n=Math.round(p*(N-1)),k=n;while(k>=0&&!(fs[k]&&fs[k].complete&&fs[k].naturalWidth)){k--}
+    if(k>=0&&k!==last){last=k;ctx.drawImage(fs[k],0,0,cv.width,cv.height)}
+  }
+  function on(){if(!ask){ask=true;requestAnimationFrame(draw)}}
+  function load(){var q=[],st;for(st=8;st>=1;st/=2){for(var i=0;i<N;i+=st){if(q.indexOf(i)<0){q.push(i)}}}
+    q.splice(q.indexOf(N-1),1);q.unshift(N-1);
+    var live=0;(function nx(){while(live<6&&q.length){(function(i){var m=new Image();live++;m.onload=m.onerror=function(){live--;on();nx()};m.src='img/bb/'+('0'+i).slice(-2)+'.jpg';fs[i]=m})(q.shift())}})()}
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'1200px 0px'});o.observe(S)}else{load()}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);draw();
+})();
 /* form: posts to FORM_ENDPOINT when one is set (any service that accepts a JSON POST). With none set it opens the visitor's own email app with the request filled in, so a request is never silently dropped. */
 var FORM_ENDPOINT='';
 $('form').addEventListener('submit',function(e){
@@ -1626,8 +1730,11 @@ $('form').addEventListener('submit',function(e){
   };
   if(!FORM_ENDPOINT||!window.fetch){mail();return}
   var btn=this.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Sending.';
-  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){
+  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){
     if(!r.ok){throw new Error('http '+r.status)}
+    return r.json();
+  }).then(function(j){
+    if(!j||!j.ok){throw new Error('refused')}
     m.textContent='Got it. We\'ll call you to set up a walkthrough.';$('form').reset();typeSel='';drawTypes();btn.disabled=false;
   }).catch(function(){btn.disabled=false;mail()});
 });
